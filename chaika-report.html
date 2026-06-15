@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHAIKA — Отчёт март–май 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --lavender: #DDD8ED;
+    --lavender-dark: #C4BCDF;
+    --lavender-deep: #9B8FC4;
+    --black: #1A1A1A;
+    --white: #FFFFFF;
+    --gray: #6B6B6B;
+    --gray-light: #F0EEF8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--lavender);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+  }
+
+  .hero-brand {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(64px, 14vw, 160px);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+    color: var(--black);
+    margin-bottom: 32px;
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--black);
+    opacity: 0.55;
+    margin-bottom: 8px;
+  }
+
+  .hero-title {
+    font-size: clamp(15px, 2.5vw, 20px);
+    font-weight: 300;
+    color: var(--black);
+    opacity: 0.7;
+    max-width: 400px;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.4;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .hero-scroll::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: var(--black);
+    animation: lineDown 1.4s ease-in-out infinite;
+  }
+
+  @keyframes lineDown {
+    0% { transform: scaleY(0); transform-origin: top; opacity: 1; }
+    50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--lavender);
+    border-bottom: 1px solid var(--lavender-dark);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 56px;
+  }
+
+  .nav-logo {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--black);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--black); }
+
+  /* SECTIONS */
+  section {
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lavender-deep);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+  }
+
+  /* SUMMARY BLOCK */
+  .summary-wrap {
+    background: var(--lavender);
+    padding: 100px 40px;
+  }
+
+  .summary-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 48px;
+  }
+
+  .summary-card {
+    background: var(--white);
+    padding: 40px;
+  }
+
+  .summary-card:nth-child(1) { border-radius: 16px 0 0 0; }
+  .summary-card:nth-child(2) { border-radius: 0 16px 0 0; }
+  .summary-card:nth-child(3) { border-radius: 0 0 0 16px; }
+  .summary-card:nth-child(4) { border-radius: 0 0 16px 0; }
+
+  .summary-platform {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lavender-deep);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .summary-verdict {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    color: var(--black);
+  }
+
+  .summary-text {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.65;
+  }
+
+  /* PLATFORM SECTIONS */
+  .platform-section {
+    border-top: 1px solid var(--lavender);
+    padding: 100px 40px;
+  }
+
+  .platform-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .platform-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+    margin-bottom: 64px;
+  }
+
+  .platform-name {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(36px, 6vw, 80px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--lavender);
+    -webkit-text-stroke: 2px var(--black);
+  }
+
+  .platform-desc {
+    padding-top: 8px;
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  /* STATS GRID */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2px;
+    margin-bottom: 48px;
+  }
+
+  .stat-card {
+    background: var(--gray-light);
+    padding: 28px 24px;
+    border-radius: 4px;
+  }
+
+  .stat-value {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--black);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--gray);
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+  }
+
+  /* INSIGHT BOX */
+  .insight {
+    background: var(--lavender);
+    border-radius: 12px;
+    padding: 36px 40px;
+    margin-top: 40px;
+  }
+
+  .insight-label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lavender-deep);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .insight p {
+    font-size: 15px;
+    color: var(--black);
+    line-height: 1.7;
+  }
+
+  /* PLAN SECTION */
+  .plan-section {
+    background: var(--lavender);
+    padding: 100px 40px;
+  }
+
+  .plan-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .plan-section .section-eyebrow { color: var(--lavender-deep); }
+  .plan-section .section-title { color: var(--black); }
+
+  .plan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .plan-card {
+    border: 1px solid var(--lavender-dark);
+    border-radius: 12px;
+    padding: 32px;
+    background: var(--white);
+    transition: border-color 0.25s;
+  }
+
+  .plan-card:hover { border-color: var(--lavender-deep); }
+
+  .plan-card-platform {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lavender-deep);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .plan-card-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  .plan-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .plan-card ul li {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.5;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .plan-card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--lavender-deep);
+  }
+
+  /* ORDERS */
+  .orders-section {
+    background: var(--gray-light);
+    padding: 100px 40px;
+  }
+
+  .orders-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .orders-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .order-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 40px;
+  }
+
+  .order-card-label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lavender-deep);
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  .order-big {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 900;
+    color: var(--black);
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    line-height: 1;
+  }
+
+  .order-sub {
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 24px;
+  }
+
+  .order-detail {
+    border-top: 1px solid var(--lavender);
+    padding-top: 20px;
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  /* EMAIL */
+  .email-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px;
+    margin-top: 48px;
+  }
+
+  .email-card {
+    background: var(--lavender);
+    padding: 32px 28px;
+    border-radius: 4px;
+  }
+
+  .email-card.dark {
+    background: var(--lavender-dark);
+  }
+
+  .email-card.dark .stat-value { color: var(--black); }
+  .email-card.dark .stat-label { color: var(--gray); }
+  .email-card.dark .stat-campaign { color: var(--lavender-deep); }
+
+  .stat-campaign {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--lavender-deep);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--lavender);
+    text-align: center;
+    padding: 60px 24px;
+  }
+
+  .footer-brand {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(32px, 6vw, 72px);
+    font-weight: 900;
+    color: var(--black);
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+  }
+
+  .footer-sub {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--black);
+    opacity: 0.4;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section, .platform-section, .plan-section, .orders-section, .summary-wrap { padding: 60px 20px; }
+    .summary-grid, .platform-header, .orders-grid { grid-template-columns: 1fr; }
+    .platform-name { -webkit-text-stroke: 1.5px var(--black); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-scroll::after { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-brand">chaika</div>
+  <div class="hero-sub">Отчёт</div>
+  <div class="hero-title">SMM + Email-рассылка · Март–Май 2026</div>
+  <div class="hero-scroll">scroll</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">CHAIKA</a>
+  <ul class="nav-links">
+    <li><a href="#instagram">Instagram</a></li>
+    <li><a href="#telegram">Telegram</a></li>
+    <li><a href="#vk">ВКонтакте</a></li>
+    <li><a href="#threads">Threads</a></li>
+    <li><a href="#email">Email</a></li>
+    <li><a href="#plan">План на лето</a></li>
+  </ul>
+</nav>
+
+<!-- SUMMARY -->
+<div class="summary-wrap">
+  <div class="summary-inner">
+    <div class="section-eyebrow">Общая картина</div>
+    <div class="section-title">Бренд уверенно конвертирует<br>существующую аудиторию</div>
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-platform">Instagram</div>
+        <div class="summary-verdict">Сильный охват, слабый прирост</div>
+        <div class="summary-text">3 млн просмотров, 13 255 визитов на сайт — канал работает на конверсию. Но аудитория убывает: −3 043 подписчика за квартал, органический рост отсутствует.</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-platform">Telegram</div>
+        <div class="summary-verdict">Читают, но не кликают</div>
+        <div class="summary-text">104 347 просмотров, ERR 2,54% — метрики в норме. Но трафик на сайт в 3× ниже Instagram. Канал работает как медиа, не как конверсионный инструмент.</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-platform">ВКонтакте</div>
+        <div class="summary-verdict">Ресурс не окупается</div>
+        <div class="summary-text">ER 0,18% и 437 визитов на сайт при 60 публикациях — наихудшее соотношение трудозатрат и результата среди всех каналов.</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-platform">Email</div>
+        <div class="summary-verdict">Лучший канал квартала</div>
+        <div class="summary-text">Открываемость до 41% и CTR 11,23% по гаражной распродаже — вдвое выше рынка. Email стабильно переигрывает все остальные каналы по эффективности.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INSTAGRAM -->
+<div class="platform-section" id="instagram">
+  <div class="platform-inner">
+    <div class="platform-header">
+      <div class="platform-name">Insta<br>gram</div>
+      <div class="platform-desc">
+        <div class="section-eyebrow">Март–Май · 84 публикации · 525 stories · 5 reels</div>
+        Основной канал бренда с наибольшим объёмом контента и трафика. Аудитория активно взаимодействует и переходит на сайт, но органический рост подписчиков не выстроен.
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">3 028 566</div>
+        <div class="stat-label">Просмотры</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">158 775</div>
+        <div class="stat-label">Охват</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">35 613</div>
+        <div class="stat-label">Взаимодействия</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">13 255</div>
+        <div class="stat-label">Визиты на сайт</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">11 294</div>
+        <div class="stat-label">Клики по ссылке в шапке</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">49 758</div>
+        <div class="stat-label">Посещения профиля</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">4 196</div>
+        <div class="stat-label">Клики по ссылкам в stories</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">273</div>
+        <div class="stat-label">Отметки бренда в публикациях</div>
+      </div>
+    </div>
+
+    <div class="stats-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+      <div class="stat-card" style="background: #f9e8e8;">
+        <div class="stat-value" style="color:#c0392b;">−3 043</div>
+        <div class="stat-label">Чистый прирост подписчиков</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">+3 098</div>
+        <div class="stat-label">Подписалось</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">6 141</div>
+        <div class="stat-label">Отписалось (из них 2 179 — после конкурса)</div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">Вывод</div>
+      <p>Instagram реально работает на конверсию: 13 255 визитов на сайт — лучший показатель трафика среди всех каналов. Лидер по кликам — промо гаражной распродажи с 1 965 переходами, что в 13 раз больше следующего поста. Потеря подписчиков объяснима конкурсом (2 179 отписок за сутки), но органический прирост практически нулевой: reels почти не используется, а именно этот формат сейчас даёт алгоритмический охват новой аудитории.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TELEGRAM -->
+<div class="platform-section" id="telegram">
+  <div class="platform-inner">
+    <div class="platform-header">
+      <div class="platform-name">Tele<br>gram</div>
+      <div class="platform-desc">
+        <div class="section-eyebrow">Март–Май · 66 публикаций</div>
+        Канал для лояльной аудитории с хорошим охватом, но низкой конверсией в переходы на сайт. Работает как медиа — читают, но не кликают.
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">104 347</div>
+        <div class="stat-label">Просмотры</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">1 509</div>
+        <div class="stat-label">Средний охват поста</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">2,54%</div>
+        <div class="stat-label">ERR (вовлечённость по просмотрам)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">0,32%</div>
+        <div class="stat-label">ER (взаимодействия)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">4 457</div>
+        <div class="stat-label">Визиты на сайт</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">43</div>
+        <div class="stat-label">Цитирования</div>
+      </div>
+    </div>
+
+    <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="stat-card">
+        <div class="stat-value">3 700</div>
+        <div class="stat-label">Просмотров — лучший пост<br><span style="font-size:11px;color:#9B8FC4;">«У Chaika больше не будет жакетов»</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">57</div>
+        <div class="stat-label">Репостов — лидер<br><span style="font-size:11px;color:#9B8FC4;">«Вдохновляемся фильмами и сериалами»</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">42</div>
+        <div class="stat-label">Репостов<br><span style="font-size:11px;color:#9B8FC4;">Гаражная распродажа</span></div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">Вывод</div>
+      <p>Аудитория Telegram ценит глубину и искренность — самый читаемый пост квартала был откровенным авторским текстом от бренда. Репосты дают «вдохновение» и промо, то есть контент, которым хотят делиться. Слабое место — ER по взаимодействиям 0,32% и трафик на сайт в 3 раза ниже Instagram: канал не конвертирует, а информирует. Потенциал UGC-отметок в Telegram не задействован вовсе.</p>
+    </div>
+  </div>
+</div>
+
+<!-- VKONTAKTE -->
+<div class="platform-section" id="vk" style="background: var(--gray-light);">
+  <div class="platform-inner">
+    <div class="platform-header">
+      <div class="platform-name" style="-webkit-text-stroke-color: var(--black); color: var(--lavender-dark);">ВКон<br>такте</div>
+      <div class="platform-desc">
+        <div class="section-eyebrow">Март–Май · 60 публикаций</div>
+        Самый ресурсоёмкий канал с минимальной отдачей. 60 публикаций за квартал при ER 0,18% — нижний порог эффективности.
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card" style="background:white;">
+        <div class="stat-value">50 300</div>
+        <div class="stat-label">Просмотры</div>
+      </div>
+      <div class="stat-card" style="background:white;">
+        <div class="stat-value">5 500</div>
+        <div class="stat-label">Охват</div>
+      </div>
+      <div class="stat-card" style="background:white;">
+        <div class="stat-value">0,18%</div>
+        <div class="stat-label">ER</div>
+      </div>
+      <div class="stat-card" style="background:white;">
+        <div class="stat-value">437</div>
+        <div class="stat-label">Визиты на сайт</div>
+      </div>
+      <div class="stat-card" style="background:white;">
+        <div class="stat-value">31</div>
+        <div class="stat-label">Переходы по ссылке</div>
+      </div>
+      <div class="stat-card" style="background:white;">
+        <div class="stat-value">1 400</div>
+        <div class="stat-label">Просмотры лучшего поста</div>
+      </div>
+    </div>
+
+    <div class="insight" style="background: white;">
+      <div class="insight-label">Вывод</div>
+      <p>ВКонтакте показывает наихудшее соотношение усилий и результата: 60 публикаций принесли лишь 437 визитов на сайт и 31 переход по ссылке. Это меньше, чем один средний пост в Telegram. Продолжать текущий темп публикаций нецелесообразно — ресурс нужно перераспределить в пользу более эффективных каналов.</p>
+    </div>
+  </div>
+</div>
+
+<!-- THREADS -->
+<div class="platform-section" id="threads">
+  <div class="platform-inner">
+    <div class="platform-header">
+      <div class="platform-name">Thre<br>ads</div>
+      <div class="platform-desc">
+        <div class="section-eyebrow">Перспективный молодой канал</div>
+        Новая платформа без рекламных инструментов. Аудитория — 17 090 подписчиков, органический старт без вложений в продвижение.
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">17 090</div>
+        <div class="stat-label">Подписчики</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">30 561</div>
+        <div class="stat-label">Просмотры</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">613</div>
+        <div class="stat-label">Взаимодействия</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">2 958</div>
+        <div class="stat-label">Охват лучшей ветки</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">75</div>
+        <div class="stat-label">Максимум реакций на ветке</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">144</div>
+        <div class="stat-label">Визиты на сайт</div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">Вывод</div>
+      <p>Для платформы без алгоритмического продвижения и рекламы — достойный органический старт. Трафик на сайт пока минимален, но Threads сейчас выполняет функцию имиджевого канала и точки касания с новой аудиторией. Формат и голос бренда на платформе ещё в поиске — это нормально для первого квартала.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ORDERS -->
+<div class="orders-section">
+  <div class="orders-inner">
+    <div class="section-eyebrow">Результат</div>
+    <div class="section-title">Заказы за март–май</div>
+    <div class="orders-grid">
+      <div class="order-card">
+        <div class="order-card-label">Сайт</div>
+        <div class="order-big">9,8 млн ₽</div>
+        <div class="order-sub">Чистая прибыль</div>
+        <div class="order-detail">
+          1 091 заказ · 14,8 млн ₽ валовая прибыль<br>
+          SMM обеспечивает трафик — прямая атрибуция требует UTM-настройки
+        </div>
+      </div>
+      <div class="order-card">
+        <div class="order-card-label">Instagram (прямая атрибуция)</div>
+        <div class="order-big">150 205 ₽</div>
+        <div class="order-sub">Валовая прибыль</div>
+        <div class="order-detail">
+          7 заказов без учёта возвратов и отмен<br>
+          Реальный вклад значительно выше через ассистированные конверсии
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EMAIL -->
+<div class="platform-section" id="email" style="background: var(--lavender); border-top: none;">
+  <div class="platform-inner">
+    <div class="platform-header">
+      <div class="platform-name" style="color: var(--lavender-dark); -webkit-text-stroke-color: var(--black);">Email</div>
+      <div class="platform-desc" style="color: var(--gray);">
+        <div class="section-eyebrow" style="color: var(--lavender-deep);">Лучший канал квартала</div>
+        Открываемость активной базы 21–41% при рыночной норме 15–20% для fashion. Email стабильно опережает все остальные каналы по конверсии.
+      </div>
+    </div>
+
+    <div class="email-grid">
+      <div class="email-card dark">
+        <div class="stat-campaign">Гаражная распродажа</div>
+        <div class="stat-value">41,45%</div>
+        <div class="stat-label">Открываемость</div>
+      </div>
+      <div class="email-card dark">
+        <div class="stat-campaign">Гаражная распродажа</div>
+        <div class="stat-value">11,23%</div>
+        <div class="stat-label">CTR</div>
+      </div>
+      <div class="email-card">
+        <div class="stat-campaign">Последний шанс</div>
+        <div class="stat-value" style="color:var(--black);">24,1%</div>
+        <div class="stat-label" style="color:var(--gray);">Открываемость · 2 039 открытий</div>
+      </div>
+      <div class="email-card">
+        <div class="stat-campaign">CHAIKA SS26</div>
+        <div class="stat-value" style="color:var(--black);">25,28%</div>
+        <div class="stat-label" style="color:var(--gray);">Открываемость · 2 011 открытий</div>
+      </div>
+      <div class="email-card dark">
+        <div class="stat-campaign">Гараж май</div>
+        <div class="stat-value">490</div>
+        <div class="stat-label">Уникальных кликов на сайт</div>
+      </div>
+      <div class="email-card dark">
+        <div class="stat-campaign">Доставляемость</div>
+        <div class="stat-value">99,86%</div>
+        <div class="stat-label">По активной базе</div>
+      </div>
+    </div>
+
+    <div class="insight" style="background: var(--white); margin-top: 40px;">
+      <div class="insight-label" style="color:var(--lavender-deep);">Вывод</div>
+      <p style="color:var(--black);">Email — явный лидер квартала. Открываемость 41% по гаражной распродаже — исключительный результат: вдвое выше рыночной нормы для fashion. Активная база ведёт себя стабильно (21–41% открытий), неактивная требует отдельной реактивационной механики. Потенциал канала используется не полностью — нет триггерных цепочек и автоматизации под события.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PLAN -->
+<div class="plan-section" id="plan">
+  <div class="plan-inner">
+    <div class="section-eyebrow">На основе данных квартала</div>
+    <div class="section-title">План на летний период</div>
+    <div class="plan-grid">
+
+      <div class="plan-card">
+        <div class="plan-card-platform">Instagram</div>
+        <div class="plan-card-title">Запустить органический рост</div>
+        <ul>
+          <li>Увеличить reels до 4–6 в месяц — основной алгоритмический инструмент роста подписчиков</li>
+          <li>Масштабировать форматы с высоким числом репостов (образы, стайлинги)</li>
+          <li>Отказаться от конкурсов в текущей механике или перестроить под целевую аудиторию</li>
+          <li>Настроить UTM-метки для точной атрибуции заказов</li>
+        </ul>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-card-platform">Telegram</div>
+        <div class="plan-card-title">Превратить в коммьюнити бренда</div>
+        <ul>
+          <li>Развивать личный голос: тексты от лица Лизы Чайки и Chaika girl резонируют сильнее нейтрального контента</li>
+          <li>Внедрить обязательные UGC-отметки в Telegram — ресурс сейчас не используется вовсе</li>
+          <li>Добавить интерактив (опросы, реакции) для роста ER с 0,32%</li>
+          <li>Усилить кросс-промо с Instagram: секретный канал дал 291 клик</li>
+        </ul>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-card-platform">ВКонтакте</div>
+        <div class="plan-card-title">Снизить нагрузку, сохранить присутствие</div>
+        <ul>
+          <li>Сократить частоту до 2–3 постов в неделю</li>
+          <li>Высвободить ресурс под Instagram и Telegram</li>
+          <li>Оставить только форматы, которые уже показали результат: подборки и промо</li>
+        </ul>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-card-platform">Threads</div>
+        <div class="plan-card-title">Найти свой голос на платформе</div>
+        <ul>
+          <li>Тестировать разные форматы веток, отслеживать динамику охватов</li>
+          <li>Добавить прямые ссылки на сайт в ключевых постах</li>
+          <li>Зафиксировать работающие форматы к концу лета и масштабировать</li>
+        </ul>
+      </div>
+
+      <div class="plan-card" style="border-color: var(--lavender-dark);">
+        <div class="plan-card-platform">Email</div>
+        <div class="plan-card-title">Масштабировать лидера</div>
+        <ul>
+          <li>Увеличить частоту рассылок по активной базе — она лояльна и реагирует</li>
+          <li>Запустить реактивационную цепочку для неактивной базы</li>
+          <li>Выстроить триггерные письма под летние события и коллекции</li>
+          <li>Более агрессивная сегментация по интересам и поведению</li>
+        </ul>
+      </div>
+
+      <div class="plan-card" style="border-color: var(--lavender-dark);">
+        <div class="plan-card-platform">Аналитика</div>
+        <div class="plan-card-title">Выстроить сквозную атрибуцию</div>
+        <ul>
+          <li>Настроить UTM-метки по всем каналам — сейчас прямая атрибуция занижена</li>
+          <li>Ввести единый дашборд: визиты → заказы → прибыль по каждому каналу</li>
+          <li>Зафиксировать метрики успеха для каждой летней гипотезы заранее</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">chaika</div>
+  <div class="footer-sub">Limerence Digital × CHAIKA · Отчёт март–май 2026</div>
+</footer>
+
+</body>
+</html>
